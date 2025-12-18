@@ -10,13 +10,17 @@
   --warning-color: #ff9800;
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   background-color: var(--bg-color);
   color: var(--text-color);
   margin: 0;
   padding: 20px 20px 50px;
-  max-height: 100vh;
+  min-height: 100vh;
 }
 
 .container {
@@ -24,24 +28,25 @@ body {
   margin: 0 auto;
   background-color: var(--card-color);
   border-radius: 12px;
-  padding: 25px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 
 h1 {
-  margin: 0 0 25px 0;
-  font-size: 1.8rem;
+  margin: 0 0 15px 0;
+  font-size: 2rem;
+  font-weight: 600;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   color: var(--accent-color);
 }
 
 .description {
   color: #bbbbbb;
-  font-size: 1.03rem;
-  font-weight: 400;
-  margin: -10px 0 25px 5px;
+  font-size: 1rem;
+  font-weight: 300;
+  margin: 0 0 30px 0;
   text-align: left;
   line-height: 1.6;
   max-width: 700px;
@@ -51,16 +56,22 @@ h1 {
 .upload-area {
   border: 2px dashed var(--border-color);
   border-radius: 10px;
-  padding: 30px;
+  padding: 40px 30px;
   text-align: center;
   margin-bottom: 25px;
   cursor: pointer;
-  transition: all 0.3s;
+  transition: all 0.3s ease;
+  background-color: transparent;
 }
 
 .upload-area:hover {
   border-color: var(--accent-color);
-  background-color: rgba(78, 154, 241, 0.05);
+  background-color: rgba(78, 154, 241, 0.08);
+}
+
+.upload-area.dragover {
+  border-color: var(--accent-color);
+  background-color: rgba(78, 154, 241, 0.12);
 }
 
 .upload-content {
@@ -68,10 +79,11 @@ h1 {
   flex-direction: column;
   align-items: center;
   gap: 10px;
+  pointer-events: none;
 }
 
 .upload-content i {
-  font-size: 2.5rem;
+  font-size: 3rem;
   color: var(--accent-color);
 }
 
@@ -81,15 +93,15 @@ h1 {
 
 .upload-hint {
   display: block;
-  margin-top: -18px;
+  margin-top: 5px;
   color: #888;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
 }
 
 .file-info {
   max-width: 90%;
-  margin-bottom: -15px;
-  font-size: 0.95rem;
+  margin-top: 10px;
+  font-size: 1rem;
   color: #ccc;
   text-align: center;
   word-break: break-word;
@@ -99,42 +111,17 @@ h1 {
 .controls {
   display: flex;
   gap: 15px;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
   flex-wrap: wrap;
-}
-
-.select-wrapper {
-  position: relative;
-  flex: 1;
-}
-
-select {
-  width: 100%;
-  padding: 12px 15px;
-  border-radius: 8px;
-  border: 1px solid var(--border-color);
-  background-color: var(--secondary-color);
-  color: var(--text-color);
-  appearance: none;
-  font-size: 1rem;
-  cursor: pointer;
-}
-
-.select-wrapper i {
-  position: absolute;
-  right: 15px;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
 }
 
 /* Buttons Shared Base */
 .detect-btn,
 .reset-btn {
-  background-color: var(--secondary-color);
-  flex: 1;
+  flex: 1 1 calc(50% - 7.5px);
+  min-width: 150px;
   padding: 12px 15px;
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 600;
   border-radius: 8px;
   display: flex;
@@ -142,73 +129,109 @@ select {
   justify-content: center;
   gap: 10px;
   cursor: pointer;
-  transition: all 0.4s;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   color: #fff;
   border: none;
+  outline: none;
 }
 
-.detect-btn:hover {
+.detect-btn:focus,
+.reset-btn:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* Nút Detect */
+.detect-btn {
+  background-color: var(--accent-color);
+}
+
+.detect-btn:hover:not(:disabled) {
   background-color: #3b7dd8;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(78, 154, 241, 0.4);
 }
 
-.detect-btn:active {
+.detect-btn:active:not(:disabled) {
   transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 .detect-btn:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: not-allowed;
-  transform: none !important;
+}
+
+/* Nút Reset */
+.reset-btn {
+  background-color: #d32f2f;
 }
 
 .reset-btn:hover {
-  background-color: #d4372c;
-  transform: translateY(-1px);
+  background-color: #c43228;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.4);
 }
 
 .reset-btn:active {
   transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 /* Status message */
 .status {
-  margin: 20px 0;
+  margin: 25px 0 0;
   padding: 15px;
   border-radius: 8px;
+  font-weight: 500;
   display: none;
+  align-items: center;
+  gap: 10px;
 }
 
-.loading {
-  background-color: rgba(255, 152, 0, 0.1);
+.status.show {
+  display: flex;
+}
+
+.status.loading {
+  background-color: rgba(255, 152, 0, 0.15);
   color: var(--warning-color);
+  border-left: 4px solid var(--warning-color);
 }
 
-.error {
-  background-color: rgba(244, 67, 54, 0.1);
+.status.error {
+  background-color: rgba(244, 67, 54, 0.15);
   color: var(--error-color);
+  border-left: 4px solid var(--error-color);
 }
 
-.success {
-  background-color: rgba(76, 175, 80, 0.1);
+.status.success {
+  background-color: rgba(76, 175, 80, 0.15);
   color: var(--success-color);
+  border-left: 4px solid var(--success-color);
 }
 
 /* Preview */
 .results {
-  margin-top: 20px;
+  margin-top: 30px;
   text-align: center;
 }
 
 #preview,
 #video-preview {
   max-width: 100%;
-  max-height: 500px;
+  max-height: 550px;
+  height: auto;
   margin: 0 auto;
   border-radius: 8px;
   display: none;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+#preview.show,
+#video-preview.show {
+  display: block;
 }
 
 #video-preview {
@@ -226,5 +249,40 @@ select {
 }
 
 .spinner {
-  animation: spin 1s linear infinite;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .detect-btn,
+  .reset-btn {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .upload-area {
+    padding: 30px 20px;
+  }
+
+  .upload-content i {
+    font-size: 2.5rem;
+  }
 }
